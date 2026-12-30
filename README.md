@@ -27,6 +27,8 @@ The weights are on the Hugging Face Hub at [`jaibrdhn/hep-jepa2`](https://huggin
 network the first time and then uses the cached copy. To reproduce results exactly, pin a version:
 `hepjepa2.load("hepjepa2-D", revision="v0.1.0")`. To work offline, set `HF_HUB_OFFLINE=1` after the first download,
 or put the files in a folder and pass `weights_dir=` (or set `HEPJEPA2_WEIGHTS`). `SHA256SUMS` lists the checksums.
+Each download from the Hub also requests the repository's small `config.json`, which the Hub uses to count downloads;
+the package sends no other information.
 
 ## Quick start
 

@@ -98,9 +98,29 @@ def test_load_downloads_from_the_hub(tmp_path, monkeypatch):
     monkeypatch.setattr(huggingface_hub, "hf_hub_download", fake_download)
     monkeypatch.setattr(hub, "WEIGHTS_DIR", str(tmp_path / "empty"))
     loaded = hepjepa2.load("hepjepa2-S", repo_id="someone/hepjepa2", revision="v0.1.0")
-    assert calls == [("someone/hepjepa2", "hepjepa2-S.safetensors", "v0.1.0")]
+    # the weight file, then config.json, which the Hub uses to count downloads
+    assert calls == [("someone/hepjepa2", "hepjepa2-S.safetensors", "v0.1.0"), ("someone/hepjepa2", "config.json", "v0.1.0")]
     for (k, a), b in zip(model.state_dict().items(), loaded.state_dict().values()):
         assert torch.equal(a, b), k
+
+
+def test_download_count_request_never_breaks_loading(tmp_path, monkeypatch):
+    """If config.json cannot be fetched (offline, older revision), the network still loads."""
+    import huggingface_hub
+
+    from hepjepa2 import hub
+
+    path = tmp_path / "hepjepa2-S.safetensors"
+    hub.save(_random_model(HepJepa2), str(path), "encoder")
+
+    def fake_download(repo_id, filename, revision=None):
+        if filename == "config.json":
+            raise OSError("offline")
+        return str(path)
+
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", fake_download)
+    monkeypatch.setattr(hub, "WEIGHTS_DIR", str(tmp_path / "empty"))
+    assert isinstance(hepjepa2.load("hepjepa2-S", repo_id="someone/hepjepa2"), HepJepa2)
 
 
 def test_load_without_repository_fails_clearly(tmp_path, monkeypatch):

@@ -72,7 +72,15 @@ def _resolve(name_or_path: str, weights_dir: str | None, repo_id: str | None, re
         from huggingface_hub import hf_hub_download
     except ImportError as e:
         raise ImportError("downloading the weights needs huggingface_hub (pip install huggingface_hub)") from e
-    return hf_hub_download(repo_id=repo_id, filename=filename, revision=revision or HF_REVISION)
+    path = hf_hub_download(repo_id=repo_id, filename=filename, revision=revision or HF_REVISION)
+    # The Hugging Face Hub counts a model's downloads from the requests for its config.json (on its servers; nothing
+    # else is sent). Fetch it too, so that each load from the Hub is counted. It is not needed to load the network,
+    # so any failure (offline, an older revision without it) is ignored.
+    try:
+        hf_hub_download(repo_id=repo_id, filename="config.json", revision=revision or HF_REVISION)
+    except Exception:
+        pass
+    return path
 
 
 def load(name_or_path: str, weights_dir: str | None = None, device: str | torch.device = "cpu",
