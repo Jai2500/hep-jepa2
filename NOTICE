@@ -1,0 +1,7 @@
+HEP-JEPA2 builds on the following open-source work:
+
+* point2vec (MIT License, Copyright (c) 2023 Karim Abou Zeid): the research code of HEP-JEPA2 started from its
+  code base; the per-particle PointNet embedding descends from it.
+* Particle Transformer (ParT, MIT License): the pairwise features of the attention bias and the class-attention
+  head of the fine-tuned taggers follow its design.
+* timm / CaiT (Apache License 2.0): the class-attention block with LayerScale.

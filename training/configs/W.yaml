@@ -1,0 +1,49 @@
+# HEP-JEPA2 W: encoder 512 wide with 8 blocks (25.2M parameters), QK-norm. Linear probe on JetClass: 81.84%.
+#   torchrun --standalone --nproc_per_node 8 training/train.py --config training/configs/W.yaml --out runs/W
+model:
+  # encoder
+  input_dim: 17
+  dim: 512
+  depth: 8
+  heads: 8
+  qk_norm: true  # a LayerNorm on the queries and keys of each head, in the encoder and the predictor
+  qk_norm_k_bias: true
+  pair_mass_column: null
+  dropout: 0.1
+  attn_dropout: 0.05
+  drop_path: 0.25
+  # predictor
+  predictor_dim: 384
+  predictor_depth: 22
+  predictor_heads: 6
+  predictor_mlp_ratio: 3.0
+  predictor_dropout: 0.1
+  predictor_attn_dropout: 0.05
+  predictor_drop_path: 0.15
+  rank_queries: 80
+  # emission masking and the visible window
+  max_regions: 8
+  hidden_fraction: [0.30, 0.50]
+  region_pt_cap: 0.4
+  region_prong_cover_max: 0.6
+  visible_fraction: [0.5, 1.0]
+  # objective
+  smooth_l1_beta: 2.0
+  visible_weight: 0.5
+  codebook: assets/jetclass_codebook_16384.safetensors
+  codebook_features: [0, 1, 2, 13, 14, 15, 16]
+  codebook_temperature: 0.0021
+  codebook_weight: [1.0, 0.1]
+  teacher_momentum: [0.9997, 0.9999]
+train:
+  data_dir: data/JetClass/train_100M
+  batch_size: 1680  # global: 8 GPUs x 210
+  total_steps: 238092  # four passes over the 100M training jets
+  lr: 1.0e-3
+  min_lr: 1.0e-6
+  warmup_steps: 18000
+  weight_decay: 0.05
+  grad_clip: 2.0
+  precision: fp16
+  seed: 50
+  num_workers: 8

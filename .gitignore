@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# weight files are on the Hugging Face Hub (jaibrdhn/hep-jepa2); a local copy goes here or in $HEPJEPA2_WEIGHTS
+weights/
+# training outputs
+runs/
+*.pt

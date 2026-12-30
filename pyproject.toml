@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hepjepa2"
+version = "0.1.0"
+description = "HEP-JEPA2: pretrained jet encoders and fine-tuned jet taggers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["torch>=2.1", "numpy>=1.24", "safetensors>=0.4", "huggingface_hub>=0.20"]
+
+[project.urls]
+Homepage = "https://hep-jepa.github.io/"
+Repository = "https://github.com/Jai2500/hep-jepa2"
+Weights = "https://huggingface.co/jaibrdhn/hep-jepa2"
+
+[project.optional-dependencies]
+root = ["uproot>=5", "awkward>=2"]
+test = ["pytest"]
+train = ["pyyaml", "fastjet"]
+
+[tool.setuptools]
+packages = ["hepjepa2"]

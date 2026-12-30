@@ -1,0 +1,47 @@
+# HEP-JEPA2 S-distilled: the S network trained to predict the frozen W encoder's block outputs instead of a
+# moving-average teacher's, without the codebook loss. Linear probe on JetClass: 80.81%.
+#   torchrun --standalone --nproc_per_node 8 training/train.py --config training/configs/S-distilled.yaml --out runs/S-distilled
+model:
+  # encoder
+  input_dim: 17
+  dim: 128
+  depth: 8
+  heads: 8
+  qk_norm: false
+  qk_norm_k_bias: true
+  pair_mass_column: null
+  dropout: 0.1
+  attn_dropout: 0.05
+  drop_path: 0.25
+  # predictor
+  predictor_dim: 96
+  predictor_depth: 22
+  predictor_heads: 4
+  predictor_mlp_ratio: 3.0
+  predictor_dropout: 0.1
+  predictor_attn_dropout: 0.05
+  predictor_drop_path: 0.15
+  rank_queries: 80
+  # emission masking and the visible window
+  max_regions: 8
+  hidden_fraction: [0.30, 0.50]
+  region_pt_cap: 0.4
+  region_prong_cover_max: 0.6
+  visible_fraction: [0.5, 1.0]
+  # objective
+  smooth_l1_beta: 2.0
+  visible_weight: 0.5
+  distill_from: hepjepa2-W  # a released encoder (name or weight file); the predictor emits 8 x 512 per particle
+  codebook: null
+train:
+  data_dir: data/JetClass/train_100M
+  batch_size: 1680  # global: 8 GPUs x 210
+  total_steps: 238092  # four passes over the 100M training jets
+  lr: 1.0e-3
+  min_lr: 1.0e-6
+  warmup_steps: 18000
+  weight_decay: 0.05
+  grad_clip: 2.0
+  precision: fp16
+  seed: 50
+  num_workers: 8
