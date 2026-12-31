@@ -1,9 +1,13 @@
 # HEP-JEPA2
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.48890-b31b1b.svg)](https://arxiv.org/abs/2612.48890)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-weights-yellow)](https://huggingface.co/jaibrdhn/hep-jepa2)
+
 Pretrained encoders and fine-tuned taggers for particle jets, from the paper *HEP-JEPA2: Dissecting Self-supervised Latent
 Prediction for Collider Physics* (C. Neeraj, J. Bardhan, A. Tilak, S. Mitra).
 
-* Project page: https://hep-jepa.github.io/ (arXiv link to follow)
+* Paper: https://arxiv.org/abs/2612.48890
+* Project page: https://hep-jepa.github.io/
 * Code: https://github.com/Jai2500/hep-jepa2
 * Weights: https://huggingface.co/jaibrdhn/hep-jepa2
 
@@ -152,14 +156,18 @@ The released encoders are the students (not the moving-average teachers) after 2
 
 ## Citation
 
-The arXiv identifier will be added once the paper is out.
+If you use HEP-JEPA2, please cite [arXiv:2612.48890](https://arxiv.org/abs/2612.48890):
 
 ```bibtex
 @article{neeraj2026hepjepa2,
-  title   = {HEP-JEPA2: Dissecting Self-supervised Latent Prediction for Collider Physics},
-  author  = {Neeraj, Cyrin and Bardhan, Jai and Tilak, Abhiram and Mitra, Subhadip},
-  journal = {arXiv preprint arXiv:26XX.XXXXX},
-  year    = {2026}
+  title         = {HEP-JEPA2: Dissecting Self-supervised Latent Prediction for Collider Physics},
+  author        = {Neeraj, Cyrin and Bardhan, Jai and Tilak, Abhiram and Mitra, Subhadip},
+  journal       = {arXiv preprint arXiv:2612.48890},
+  eprint        = {2612.48890},
+  archivePrefix = {arXiv},
+  primaryClass  = {hep-ph},
+  doi           = {10.48550/arXiv.2612.48890},
+  year          = {2026}
 }
 ```
 

@@ -13,6 +13,7 @@ dependencies = ["torch>=2.1", "numpy>=1.24", "safetensors>=0.4", "huggingface_hu
 
 [project.urls]
 Homepage = "https://hep-jepa.github.io/"
+Paper = "https://arxiv.org/abs/2612.48890"
 Repository = "https://github.com/Jai2500/hep-jepa2"
 Weights = "https://huggingface.co/jaibrdhn/hep-jepa2"
 
